@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+<link rel="stylesheet" href="craft-video.css">
+</head>
+
+<body>
+
+    <div class="nav-tabs">
+        <div class="tab" onclick="setTab(this)">Trending Handmade</div>
+        <div class="tab active" onclick="setTab(this)">Learn a Craft</div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Create Something <span>Beautiful</span> Today!</h1>
+            <div class="divider"></div>
+        </div>
+
+        <div class="search-wrap">
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="8.5" cy="8.5" r="5.5" />
+                    <path d="M15 15l-3-3" />
+                </svg>
+                <input type="text" placeholder="Search Videos" />
+            </div>
+        </div>
+
+        <div class="video-grid" id="grid"></div>
+    </div>
+
+    <script>
+        const videos = [
+            { title: "DIY Small Village Landscape", creator: "Mai Halal", time: "2 Weeks ago", views: "1.3k Views", duration: "18:12", color: "#c8d5b9" , img: "/mnt/user-data/uploads/6a" },
+            { title: "Wooden based perpetual desk calendar (Easy)", creator: "OmarCrafts", time: "2 Weeks ago", views: "5.8k Views", duration: "10:08", color: "#d4c5a0" },
+            { title: "Top 10 Crochet bag ideas", creator: "NaDa", time: "3 Weeks ago", views: "1.2k Views", duration: "—", color: "#c4a882" },
+            { title: "Don't throw away your empty beverage bottle caps", creator: "Islam04", time: "3 Weeks ago", views: "1.7k Views", duration: "9:12", color: "#b5c9c2" },
+            { title: "Watch This Block of Wood Become a Bird!", creator: "Islam04", time: "3 Weeks ago", views: "3.1k Views", duration: "13:48", color: "#c2b49c" },
+            { title: "A greeting card with lovely paper flower decoration", creator: "NaDa", time: "1 Month ago", views: "4.1k Views", duration: "7:58", color: "#d4b8bf" },
+            { title: "Macramé wall hanging for beginners", creator: "CraftNest", time: "1 Week ago", views: "2.4k Views", duration: "22:05", color: "#c9c0a8" },
+            { title: "Hand-embroidered floral hoop art", creator: "ThreadJoy", time: "5 Days ago", views: "890 Views", duration: "15:30", color: "#b8ccb5" },
+            { title: "Pottery wheel basics: your first bowl", creator: "ClayDays", time: "2 Weeks ago", views: "6.2k Views", duration: "31:14", color: "#c0b8c8" },
+        ];
+
+        const grid = document.getElementById('grid');
+        videos.forEach(v => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+    <div class="thumb">
+      <div class="thumb-placeholder" style="background:${v.color}20">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" opacity=".35">
+          <circle cx="18" cy="18" r="17" stroke="${v.color}" stroke-width="2"/>
+          <path d="M14 12l10 6-10 6V12z" fill="${v.color}"/>
+        </svg>
+      </div>
+      ${v.duration !== '—' ? `<span class="duration">${v.duration}</span>` : ''}
+    </div>
+    <div class="card-body">
+      <div class="card-title">${v.title}</div>
+      <div class="card-meta">
+        <div class="creator"><span class="creator-dot"></span>${v.creator}</div>
+        <span>${v.time}</span>
+      </div>
+      <div class="views">${v.views}</div>
+    </div>`;
+            grid.appendChild(card);
+        });
+
+        function setTab(el) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        document.querySelector('.search-bar input').addEventListener('input', function () {
+            const q = this.value.toLowerCase();
+            document.querySelectorAll('.card').forEach((c, i) => {
+                const match = videos[i].title.toLowerCase().includes(q) || videos[i].creator.toLowerCase().includes(q);
+                c.style.display = match ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
